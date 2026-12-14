@@ -1,0 +1,18 @@
+digraph ER {
+ graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.45, ranksep=.7];
+ node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#64748B", fontname="DejaVu Sans", fontsize=11];
+ edge [color="#475569", fontname="DejaVu Sans", fontsize=10, label="1 : N"];
+ {rank=same; companies; locations; skills;}
+ {rank=same; job_postings; candidates;}
+ {rank=same; job_skills; applications; candidate_skills;}
+ companies -> job_postings;
+ locations -> job_postings;
+ locations -> candidates;
+ job_postings -> job_skills;
+ skills -> job_skills;
+ skills -> candidate_skills;
+ candidates -> candidate_skills;
+ candidates -> applications;
+ job_postings -> applications;
+ applications -> application_status_audit;
+}
